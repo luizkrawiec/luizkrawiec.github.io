@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luiz Krawiec · Analista de Dados & BI Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07090f;--bg2:#0c0f1a;--bg3:#111827;--card:#131929;--card2:#18213a;
+  --border:rgba(148,163,184,0.08);--border2:rgba(148,163,184,0.14);
+  --a1:#7dd3fc;--a2:#6ee7b7;--a3:#c084fc;--a4:#fbbf24;--a5:#f87171;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 60px;background:rgba(7,9,15,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px;}
+.nav-right{display:flex;align-items:center;gap:24px;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:var(--t2);font-size:14px;text-decoration:none;transition:color .2s;font-weight:500;}
+.nav-links a:hover{color:var(--t1);}
+
+.lang-toggle{display:flex;align-items:center;background:var(--card);border:1px solid var(--border2);border-radius:8px;overflow:hidden;}
+.lang-btn{padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;border:none;background:transparent;color:var(--t3);transition:all .2s;font-family:'DM Sans',sans-serif;}
+.lang-btn.active{background:var(--a1);color:#07090f;}
+.lang-btn:hover:not(.active){color:var(--t1);}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 60px 80px;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;top:-120px;right:-80px;width:700px;height:700px;background:radial-gradient(ellipse,rgba(125,211,252,0.06),transparent 65%);pointer-events:none;}
+.hero-glow2{position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(ellipse,rgba(110,231,183,0.05),transparent 65%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--a1);animation:up .7s ease both;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--a1);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,96px);font-weight:800;line-height:.95;letter-spacing:-3px;margin-bottom:28px;animation:up .7s ease .08s both;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--a1) 0%,var(--a2) 60%,var(--a3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-bio{font-size:18px;color:var(--t2);max-width:520px;font-weight:300;margin-bottom:44px;line-height:1.7;animation:up .7s ease .16s both;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;animation:up .7s ease .24s both;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.btn-primary{background:linear-gradient(135deg,var(--a1),var(--a2));color:#07090f;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(125,211,252,0.25);}
+.btn-ghost{background:transparent;color:var(--t2);border:1px solid var(--border2);}
+.btn-ghost:hover{border-color:var(--a1);color:var(--a1);}
+.hero-scroll{position:absolute;bottom:40px;left:60px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--t3);animation:up .7s ease .4s both;}
+.scroll-line{width:40px;height:1px;background:var(--t3);}
+
+.skills-strip{padding:48px 60px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.skills-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--t3);margin-bottom:24px;}
+.skills-grid{display:flex;flex-wrap:wrap;gap:10px;}
+.skill-tag{padding:7px 16px;border-radius:6px;font-size:13px;font-weight:500;background:var(--card);border:1px solid var(--border);color:var(--t2);transition:all .2s;}
+.skill-tag:hover{border-color:var(--a1);color:var(--a1);}
+.skill-tag.featured{background:rgba(125,211,252,0.08);border-color:rgba(125,211,252,0.25);color:var(--a1);}
+
+section{padding:100px 60px;position:relative;}
+.section-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--a1);margin-bottom:12px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:14px;}
+.section-sub{color:var(--t2);font-size:16px;font-weight:300;max-width:520px;margin-bottom:64px;}
+
+.projects-bg{background:var(--bg);}
+.project-featured{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border2);border-radius:20px;overflow:hidden;margin-bottom:24px;transition:border-color .3s;}
+.project-featured:hover{border-color:rgba(125,211,252,0.3);}
+.project-featured-visual{background:linear-gradient(135deg,#0a1628,#0f2240);padding:48px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+.project-featured-visual::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(125,211,252,0.12),transparent 65%);}
+.feat-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(125,211,252,0.12);border:1px solid rgba(125,211,252,0.2);color:var(--a1);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:100px;width:fit-content;margin-bottom:24px;}
+.feat-badge::before{content:'★';font-size:9px;}
+.feat-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:16px;line-height:1.2;}
+.feat-desc{font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:28px;}
+.feat-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+.feat-metric{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+.feat-metric-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--a2);line-height:1;margin-bottom:2px;}
+.feat-metric-lbl{font-size:11px;color:var(--t3);}
+.project-featured-info{padding:48px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between;}
+.feat-stack{margin-bottom:28px;}
+.feat-stack-title{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--t3);margin-bottom:12px;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{padding:5px 12px;border-radius:5px;font-size:12px;font-weight:500;background:var(--bg3);color:var(--t2);border:1px solid var(--border);}
+.feat-steps{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.feat-steps li{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--t2);line-height:1.5;}
+.feat-steps li::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--a1);margin-top:7px;}
+
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:all .3s;position:relative;overflow:hidden;}
+.project-card:hover{border-color:var(--card-accent,rgba(125,211,252,0.3));transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--card-accent,var(--a1));border-radius:16px 16px 0 0;}
+.project-icon{font-size:28px;margin-bottom:16px;}
+.project-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px;line-height:1.2;}
+.project-desc{font-size:13px;color:var(--t2);line-height:1.6;flex:1;margin-bottom:20px;}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.ptag{font-size:11px;padding:3px 9px;border-radius:4px;font-weight:500;background:var(--bg3);color:var(--t3);border:1px solid var(--border);}
+.project-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--a1);text-decoration:none;margin-top:auto;transition:gap .2s;}
+.project-link:hover{gap:10px;}
+.project-card.placeholder{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;min-height:260px;}
+.placeholder-icon{font-size:32px;margin-bottom:12px;opacity:0.4;}
+.placeholder-text{font-size:13px;color:var(--t3);}
+
+.about-bg{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+.about-name{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:6px;}
+.about-role{color:var(--a1);font-size:15px;font-weight:500;margin-bottom:28px;}
+.about-text{font-size:15px;color:var(--t2);line-height:1.8;margin-bottom:20px;}
+.about-highlights{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+.highlight{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:10px;background:var(--card);border:1px solid var(--border);}
+.highlight-icon{font-size:20px;}
+.highlight-text{font-size:13px;color:var(--t2);}
+.highlight-text strong{color:var(--t1);}
+.exp-list{display:flex;flex-direction:column;}
+.exp-item{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--border);}
+.exp-item:last-child{border-bottom:none;}
+.exp-period{font-size:12px;color:var(--t3);padding-top:3px;font-weight:500;}
+.exp-title{font-size:15px;font-weight:600;margin-bottom:3px;}
+.exp-company{font-size:13px;color:var(--a1);margin-bottom:8px;}
+.exp-desc{font-size:13px;color:var(--t2);line-height:1.6;}
+
+.stats-strip{background:var(--bg);padding:60px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;}
+.stat-item{text-align:center;}
+.stat-val{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.stat-lbl{font-size:13px;color:var(--t3);font-weight:500;}
+
+.contact-section{background:var(--bg2);text-align:center;padding:100px 60px;}
+.contact-card{max-width:600px;margin:0 auto;background:linear-gradient(135deg,rgba(125,211,252,0.04),rgba(110,231,183,0.04));border:1px solid rgba(125,211,252,0.12);border-radius:24px;padding:60px 48px;position:relative;overflow:hidden;}
+.contact-card::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:300px;height:200px;background:radial-gradient(ellipse,rgba(125,211,252,0.08),transparent 70%);}
+.contact-card h2{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:14px;}
+.contact-card p{color:var(--t2);font-size:15px;margin-bottom:36px;}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+
+footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--t3);}
+
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-d1{transition-delay:.1s;}.reveal-d2{transition-delay:.2s;}.reveal-d3{transition-delay:.3s;}
+
+@media(max-width:1100px){.project-featured{grid-template-columns:1fr;}.about-grid{grid-template-columns:1fr;}.projects-grid{grid-template-columns:1fr 1fr;}.stats-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){nav{padding:16px 24px;}.nav-links{display:none;}section,.hero,.skills-strip,.contact-section,.stats-strip{padding:60px 24px;}footer{padding:24px;flex-direction:column;gap:8px;text-align:center;}.projects-grid{grid-template-columns:1fr;}.stats-grid{grid-template-columns:1fr 1fr;}.exp-item{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">LK · Data</div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#projetos" id="nav-projects">Projetos</a>
+      <a href="#sobre" id="nav-about">Sobre</a>
+      <a href="#contato" id="nav-contact">Contato</a>
+      <a href="https://github.com/luizkrawiec" target="_blank">GitHub ↗</a>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div class="hero-eyebrow" id="hero-eyebrow">Analista de Dados · BI Developer</div>
+  <h1 id="hero-h1">Dados que<br>contam<br><em>histórias.</em></h1>
+  <p class="hero-bio" id="hero-bio">Transformo dados complexos em decisões claras — do pipeline ETL ao dashboard executivo. Python · SQL · Power BI · Machine Learning.</p>
+  <div class="hero-cta">
+    <a href="#projetos" class="btn btn-primary" id="btn-projects">Ver Projetos →</a>
+    <a href="https://github.com/luizkrawiec" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+    <a href="https://linkedin.com/in/luizkrawiec" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span id="hero-scroll">role para explorar</span></div>
+</section>
+
+<div class="skills-strip">
+  <div class="skills-label" id="skills-label">Stack técnico</div>
+  <div class="skills-grid">
+    <span class="skill-tag featured">Python</span><span class="skill-tag featured">SQL Server</span>
+    <span class="skill-tag featured">Power BI</span><span class="skill-tag featured">Pandas</span>
+    <span class="skill-tag">Scikit-learn</span><span class="skill-tag">Power Apps</span>
+    <span class="skill-tag">Power Automate</span><span class="skill-tag">Azure SQL</span>
+    <span class="skill-tag">ETL Pipelines</span><span class="skill-tag">Machine Learning</span>
+    <span class="skill-tag">EDA</span><span class="skill-tag">Matplotlib</span>
+    <span class="skill-tag">Seaborn</span><span class="skill-tag">MySQL</span><span class="skill-tag">Git</span>
+    <span class="skill-tag" id="skill-storytelling">Storytelling com Dados</span>
+  </div>
+</div>
+
+<section id="projetos" class="projects-bg">
+  <div class="section-label" id="lbl-portfolio">Portfólio</div>
+  <h2 class="section-title" id="title-projects">Projetos em destaque</h2>
+  <p class="section-sub" id="sub-projects">Soluções reais de dados — da análise exploratória à inteligência aplicada ao negócio.</p>
+
+  <div class="project-featured reveal">
+    <div class="project-featured-visual">
+      <div class="feat-badge" id="feat-badge">Projeto em Destaque</div>
+      <div class="feat-title">Clean Water &<br>Public Health</div>
+      <p class="feat-desc" id="feat-desc">EDA completa + insights estatísticos + modelos de classificação ML para prever potabilidade da água. Projeto de impacto em saúde pública e ambiental.</p>
+      <div class="feat-metrics">
+        <div class="feat-metric"><div class="feat-metric-val">87%</div><div class="feat-metric-lbl" id="m1">Acurácia Random Forest</div></div>
+        <div class="feat-metric"><div class="feat-metric-val">9</div><div class="feat-metric-lbl" id="m2">Parâmetros analisados</div></div>
+        <div class="feat-metric"><div class="feat-metric-val">6+</div><div class="feat-metric-lbl" id="m3">Modelos comparados</div></div>
+        <div class="feat-metric"><div class="feat-metric-val">EDA</div><div class="feat-metric-lbl" id="m4">+ Estatística + ML</div></div>
+      </div>
+    </div>
+    <div class="project-featured-info">
+      <div>
+        <div class="feat-stack">
+          <div class="feat-stack-title" id="lbl-tech">Tecnologias</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Jupyter</span></div>
+        </div>
+        <div class="feat-stack">
+          <div class="feat-stack-title" id="lbl-done">O que foi feito</div>
+          <ul class="feat-steps">
+            <li id="step1">Análise Exploratória de Dados (EDA) com visualizações de distribuição, correlação e outliers</li>
+            <li id="step2">Tratamento de valores ausentes com imputação estatística e normalização de features</li>
+            <li id="step3">Testes de hipótese e análise estatística sobre parâmetros como pH, cloraminas e sulfatos</li>
+            <li id="step4">Treinamento e avaliação de 6+ modelos: Logistic Regression, Random Forest, SVM, KNN, Decision Tree</li>
+            <li id="step5">Comparação de performance com métricas: Accuracy, F1-Score, Precision, Recall</li>
+          </ul>
+        </div>
+      </div>
+      <a href="https://github.com/luizkrawiec/Clean-Water-Public-Health-EDA-Statistical-Insights-ML-Classification" target="_blank" class="btn btn-primary" style="width:fit-content" id="btn-github-feat">Ver no GitHub →</a>
+    </div>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal reveal-d1" style="--card-accent:#7dd3fc">
+      <div class="project-icon">🔄</div>
+      <div class="project-title">Data Pipeline & BI System</div>
+      <p class="project-desc" id="pd1">Pipelines ETL em Python integrando múltiplas fontes ao SQL Server. Dashboards estratégicos em Power BI com KPIs operacionais e financeiros.</p>
+      <div class="project-tags"><span class="ptag">Python</span><span class="ptag">SQL Server</span><span class="ptag">Power BI</span><span class="ptag">Pandas</span><span class="ptag">ETL</span></div>
+      <a href="https://github.com/luizkrawiec" target="_blank" class="project-link" id="pl1">Ver projeto →</a>
+    </div>
+    <div class="project-card reveal reveal-d2" style="--card-accent:#6ee7b7">
+      <div class="project-icon">🚗</div>
+      <div class="project-title">Car Buying Audit System</div>
+      <p class="project-desc" id="pd2">Sistema completo de auditoria operacional para o setor automotivo. Mobile (Power Apps), banco em Azure SQL e dashboards em Power BI em tempo real.</p>
+      <div class="project-tags"><span class="ptag">Power Apps</span><span class="ptag">Azure SQL</span><span class="ptag">Power BI</span><span class="ptag">Power Automate</span></div>
+      <a href="https://github.com/luizkrawiec" target="_blank" class="project-link" id="pl2">Ver projeto →</a>
+    </div>
+    <div class="project-card reveal reveal-d3" style="--card-accent:#c084fc">
+      <div class="project-icon">⚙️</div>
+      <div class="project-title">Catalytic Converter Tracker</div>
+      <p class="project-desc" id="pd3">Sistema mobile para rastreamento de catalisadores em pátios. Leitura de VIN, timestamp automático e integração com base de dados central.</p>
+      <div class="project-tags"><span class="ptag">Power Apps</span><span class="ptag">SQL</span><span class="ptag">Power Automate</span><span class="ptag">Excel</span></div>
+      <a href="https://github.com/luizkrawiec" target="_blank" class="project-link" id="pl3">Ver projeto →</a>
+    </div>
+    <div class="project-card reveal" style="--card-accent:#fbbf24">
+      <div class="project-icon">📊</div>
+      <div class="project-title">Marketing Analytics Dashboard</div>
+      <p class="project-desc" id="pd4">Dashboard interativo com CAC, LTV, ROI, CTR e CPL para SaaS B2B. Funil de conversão, comparativo de campanhas e storytelling estratégico.</p>
+      <div class="project-tags"><span class="ptag">Python</span><span class="ptag">SQL</span><span class="ptag">Power BI</span><span class="ptag">Chart.js</span><span class="ptag">HTML</span></div>
+      <a href="https://luizkrawiec.github.io/marketing-analytics" target="_blank" class="project-link" id="pl4">Ver demo →</a>
+    </div>
+    <div class="project-card reveal reveal-d1" style="--card-accent:#f87171">
+      <div class="project-icon">🏛️</div>
+      <div class="project-title" id="pt5">SIGAS — Gestão Social</div>
+      <p class="project-desc" id="pd5">Implementação e suporte ao sistema SIGAS na Secretaria Municipal. Integração de dados e automação de relatórios. Redução de 25% nos custos operacionais.</p>
+      <div class="project-tags"><span class="ptag">SQL</span><span class="ptag">Excel</span><span class="ptag">IT Management</span></div>
+      <a href="https://github.com/luizkrawiec" target="_blank" class="project-link" id="pl5">Ver detalhes →</a>
+    </div>
+    <div class="project-card placeholder reveal reveal-d2">
+      <div class="placeholder-icon">＋</div>
+      <div class="placeholder-text" id="placeholder-txt">Novo projeto em breve</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item reveal"><div class="stat-val">20+</div><div class="stat-lbl" id="stat1">Anos de experiência</div></div>
+    <div class="stat-item reveal reveal-d1"><div class="stat-val">6+</div><div class="stat-lbl" id="stat2">Projetos de dados</div></div>
+    <div class="stat-item reveal reveal-d2"><div class="stat-val">87%</div><div class="stat-lbl" id="stat3">Acurácia ML (Water)</div></div>
+    <div class="stat-item reveal reveal-d3"><div class="stat-val">25%</div><div class="stat-lbl" id="stat4">Redução de custos entregue</div></div>
+  </div>
+</div>
+
+<section id="sobre" class="about-bg">
+  <div class="section-label" id="lbl-about">Sobre mim</div>
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <div class="about-name">Luiz Krawiec</div>
+      <div class="about-role" id="about-role">Analista de Dados · BI Developer · Cidadão EU 🇵🇱</div>
+      <p class="about-text" id="about-p1">Especializado em transformar operações complexas em sistemas orientados por dados. Minha experiência combina engenharia de dados, automação de processos e business intelligence — criando soluções que conectam coleta em campo, processamento e visualização estratégica.</p>
+      <p class="about-text" id="about-p2">Mais de 20 anos na administração pública me deram uma capacidade única de entender processos organizacionais e traduzir necessidades operacionais em tecnologia. Hoje aplico esse conhecimento para construir sistemas que melhoram decisões.</p>
+      <div class="about-highlights">
+        <div class="highlight"><div class="highlight-icon">🇵🇱</div><div class="highlight-text"><strong id="h1t">Cidadão da União Europeia</strong> — <span id="h1s">disponível para trabalho remoto internacional</span></div></div>
+        <div class="highlight"><div class="highlight-icon">🎯</div><div class="highlight-text"><strong id="h2t">Foco em resultado</strong> — <span id="h2s">cada análise deve gerar uma ação concreta</span></div></div>
+        <div class="highlight"><div class="highlight-icon">🌍</div><div class="highlight-text"><strong id="h3t">100% remoto</strong> — <span id="h3s">experiência com equipes distribuídas</span></div></div>
+      </div>
+    </div>
+    <div class="about-right reveal reveal-d1">
+      <div class="section-label" style="margin-bottom:24px" id="lbl-exp">Experiência</div>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-period">Out 2023<br><span id="exp-present">Presente</span></div>
+          <div><div class="exp-title" id="exp1t">Analista de Dados Freelancer</div><div class="exp-company" id="exp1c">Autônomo</div><div class="exp-desc" id="exp1d">ETL em Python, dashboards Power BI, apps em Power Apps, automações e ML aplicado.</div></div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-period">2020 – 2023</div>
+          <div><div class="exp-title" id="exp2t">Analista de Dados</div><div class="exp-company" id="exp2c">Agência Municipal de TI e Inovação</div><div class="exp-desc" id="exp2d">Automação com Python, Power BI, análise de campanhas. +21% no retorno de campanhas.</div></div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-period">2005 – 2020</div>
+          <div><div class="exp-title" id="exp3t">Gerente de TI</div><div class="exp-company" id="exp3c">Secretaria Municipal de Assistência Social</div><div class="exp-desc" id="exp3d">Gestão de infraestrutura, dados e 10 centros digitais. Redução de 25% nos custos.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact-section">
+  <div class="contact-card reveal">
+    <h2 id="contact-h2">Vamos trabalhar juntos?</h2>
+    <p id="contact-p">Estou disponível para projetos freelance, oportunidades CLT remotas e colaborações em dados e BI.</p>
+    <div class="contact-links">
+      <a href="mailto:luizkrawiec80@gmail.com" class="btn btn-primary" id="btn-email">Enviar email →</a>
+      <a href="https://linkedin.com/in/luizkrawiec" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+      <a href="https://github.com/luizkrawiec" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Luiz Krawiec · Data Analyst</span>
+  <span id="footer-loc">Campo Grande, MS · Remoto · EU Citizen 🇵🇱</span>
+</footer>
+
+<script>
+const T = {
+  pt: {
+    title: 'Luiz Krawiec · Analista de Dados & BI Developer',
+    'nav-projects': 'Projetos', 'nav-about': 'Sobre', 'nav-contact': 'Contato',
+    'hero-eyebrow': 'Analista de Dados · BI Developer',
+    'hero-h1': 'Dados que<br>contam<br><em>histórias.</em>',
+    'hero-bio': 'Transformo dados complexos em decisões claras — do pipeline ETL ao dashboard executivo. Python · SQL · Power BI · Machine Learning.',
+    'btn-projects': 'Ver Projetos →', 'hero-scroll': 'role para explorar',
+    'skills-label': 'Stack técnico', 'skill-storytelling': 'Storytelling com Dados',
+    'lbl-portfolio': 'Portfólio', 'title-projects': 'Projetos em destaque',
+    'sub-projects': 'Soluções reais de dados — da análise exploratória à inteligência aplicada ao negócio.',
+    'feat-badge': 'Projeto em Destaque',
+    'feat-desc': 'EDA completa + insights estatísticos + modelos de classificação ML para prever potabilidade da água. Projeto de impacto em saúde pública e ambiental.',
+    'm1':'Acurácia Random Forest','m2':'Parâmetros analisados','m3':'Modelos comparados','m4':'+ Estatística + ML',
+    'lbl-tech':'Tecnologias','lbl-done':'O que foi feito',
+    'step1':'Análise Exploratória de Dados (EDA) com visualizações de distribuição, correlação e outliers',
+    'step2':'Tratamento de valores ausentes com imputação estatística e normalização de features',
+    'step3':'Testes de hipótese e análise estatística sobre parâmetros como pH, cloraminas e sulfatos',
+    'step4':'Treinamento e avaliação de 6+ modelos: Logistic Regression, Random Forest, SVM, KNN, Decision Tree',
+    'step5':'Comparação de performance com métricas: Accuracy, F1-Score, Precision, Recall',
+    'btn-github-feat':'Ver no GitHub →',
+    'pd1':'Pipelines ETL em Python integrando múltiplas fontes ao SQL Server. Dashboards estratégicos em Power BI com KPIs operacionais e financeiros.',
+    'pd2':'Sistema completo de auditoria operacional para o setor automotivo. Mobile (Power Apps), banco em Azure SQL e dashboards em Power BI em tempo real.',
+    'pd3':'Sistema mobile para rastreamento de catalisadores em pátios. Leitura de VIN, timestamp automático e integração com base de dados central.',
+    'pd4':'Dashboard interativo com CAC, LTV, ROI, CTR e CPL para SaaS B2B. Funil de conversão, comparativo de campanhas e storytelling estratégico.',
+    'pt5':'SIGAS — Gestão Social',
+    'pd5':'Implementação e suporte ao sistema SIGAS na Secretaria Municipal. Integração de dados e automação de relatórios. Redução de 25% nos custos operacionais.',
+    'pl1':'Ver projeto →','pl2':'Ver projeto →','pl3':'Ver projeto →','pl4':'Ver demo →','pl5':'Ver detalhes →',
+    'placeholder-txt':'Novo projeto em breve',
+    'stat1':'Anos de experiência','stat2':'Projetos de dados','stat3':'Acurácia ML (Water)','stat4':'Redução de custos entregue',
+    'lbl-about':'Sobre mim',
+    'about-role':'Analista de Dados · BI Developer · Cidadão EU 🇵🇱',
+    'about-p1':'Especializado em transformar operações complexas em sistemas orientados por dados. Minha experiência combina engenharia de dados, automação de processos e business intelligence — criando soluções que conectam coleta em campo, processamento e visualização estratégica.',
+    'about-p2':'Mais de 20 anos na administração pública me deram uma capacidade única de entender processos organizacionais e traduzir necessidades operacionais em tecnologia. Hoje aplico esse conhecimento para construir sistemas que melhoram decisões.',
+    'h1t':'Cidadão da União Europeia','h1s':'disponível para trabalho remoto internacional',
+    'h2t':'Foco em resultado','h2s':'cada análise deve gerar uma ação concreta',
+    'h3t':'100% remoto','h3s':'experiência com equipes distribuídas',
+    'lbl-exp':'Experiência','exp-present':'Presente',
+    'exp1t':'Analista de Dados Freelancer','exp1c':'Autônomo','exp1d':'ETL em Python, dashboards Power BI, apps em Power Apps, automações e ML aplicado.',
+    'exp2t':'Analista de Dados','exp2c':'Agência Municipal de TI e Inovação','exp2d':'Automação com Python, Power BI, análise de campanhas. +21% no retorno de campanhas.',
+    'exp3t':'Gerente de TI','exp3c':'Secretaria Municipal de Assistência Social','exp3d':'Gestão de infraestrutura, dados e 10 centros digitais. Redução de 25% nos custos.',
+    'contact-h2':'Vamos trabalhar juntos?',
+    'contact-p':'Estou disponível para projetos freelance, oportunidades CLT remotas e colaborações em dados e BI.',
+    'btn-email':'Enviar email →',
+    'footer-loc':'Campo Grande, MS · Remoto · EU Citizen 🇵🇱',
+  },
+  en: {
+    title: 'Luiz Krawiec · Data Analyst & BI Developer',
+    'nav-projects': 'Projects', 'nav-about': 'About', 'nav-contact': 'Contact',
+    'hero-eyebrow': 'Data Analyst · BI Developer',
+    'hero-h1': 'Data that<br>tells<br><em>stories.</em>',
+    'hero-bio': 'I transform complex data into clear decisions — from ETL pipelines to executive dashboards. Python · SQL · Power BI · Machine Learning.',
+    'btn-projects': 'View Projects →', 'hero-scroll': 'scroll to explore',
+    'skills-label': 'Tech Stack', 'skill-storytelling': 'Data Storytelling',
+    'lbl-portfolio': 'Portfolio', 'title-projects': 'Featured Projects',
+    'sub-projects': 'Real data solutions — from exploratory analysis to applied business intelligence.',
+    'feat-badge': 'Featured Project',
+    'feat-desc': 'Full EDA + statistical insights + ML classification models to predict water potability. A public and environmental health impact project.',
+    'm1':'Random Forest Accuracy','m2':'Parameters analyzed','m3':'Models compared','m4':'+ Statistics + ML',
+    'lbl-tech':'Technologies','lbl-done':'What was done',
+    'step1':'Exploratory Data Analysis (EDA) with distribution, correlation and outlier visualizations',
+    'step2':'Missing value treatment with statistical imputation and feature normalization',
+    'step3':'Hypothesis testing and statistical analysis on parameters such as pH, chloramines and sulfates',
+    'step4':'Training and evaluation of 6+ models: Logistic Regression, Random Forest, SVM, KNN, Decision Tree',
+    'step5':'Performance comparison with metrics: Accuracy, F1-Score, Precision, Recall',
+    'btn-github-feat':'View on GitHub →',
+    'pd1':'ETL pipelines in Python integrating multiple sources to SQL Server. Strategic Power BI dashboards with operational and financial KPIs.',
+    'pd2':'Complete operational audit system for the automotive sector. Mobile app (Power Apps), Azure SQL database and real-time Power BI dashboards.',
+    'pd3':'Mobile system for catalytic converter tracking in vehicle yards. VIN scanning, automatic timestamp and central database integration.',
+    'pd4':'Interactive dashboard with CAC, LTV, ROI, CTR and CPL for SaaS B2B. Conversion funnel, campaign comparison and strategic storytelling.',
+    'pt5':'SIGAS — Social Management',
+    'pd5':'Implementation and support of the SIGAS system at the Municipal Secretariat. Data integration and report automation. 25% reduction in operational costs.',
+    'pl1':'View project →','pl2':'View project →','pl3':'View project →','pl4':'View demo →','pl5':'View details →',
+    'placeholder-txt':'New project coming soon',
+    'stat1':'Years of experience','stat2':'Data projects','stat3':'ML Accuracy (Water)','stat4':'Cost reduction delivered',
+    'lbl-about':'About me',
+    'about-role':'Data Analyst · BI Developer · EU Citizen 🇵🇱',
+    'about-p1':'Specialized in transforming complex operations into data-driven systems. My experience combines data engineering, process automation and business intelligence — creating solutions that connect field data collection, processing and strategic visualization.',
+    'about-p2':'Over 20 years in public administration gave me a unique ability to understand organizational processes and translate operational needs into technology. Today I apply that knowledge to build systems that improve decision-making.',
+    'h1t':'European Union Citizen','h1s':'available for international remote work',
+    'h2t':'Result-oriented','h2s':'every analysis must lead to a concrete action',
+    'h3t':'100% remote','h3s':'experience with distributed teams',
+    'lbl-exp':'Experience','exp-present':'Present',
+    'exp1t':'Freelance Data Analyst','exp1c':'Self-employed','exp1d':'Python ETL, Power BI dashboards, Power Apps development, process automation and applied ML.',
+    'exp2t':'Data Analyst','exp2c':'Municipal IT and Innovation Agency','exp2d':'Python automation, Power BI, campaign analysis. +21% in campaign return rate.',
+    'exp3t':'IT Manager','exp3c':'Municipal Social Assistance Secretariat','exp3d':'Infrastructure, data management and 10 digital inclusion centers. 25% cost reduction.',
+    'contact-h2':'Let\'s work together?',
+    'contact-p':'I\'m available for freelance projects, remote full-time opportunities and data & BI collaborations.',
+    'btn-email':'Send email →',
+    'footer-loc':'Campo Grande, MS · Remote · EU Citizen 🇵🇱',
+  }
+};
+
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.title = T[lang].title;
+  Object.keys(T[lang]).forEach(id => {
+    if (id === 'title') return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = T[lang][id];
+    if (val.includes('<')) el.innerHTML = val;
+    else el.textContent = val;
+  });
+  // Update nav anchor href text
+  document.getElementById('nav-projects').href = '#projetos';
+  document.getElementById('nav-about').href = '#sobre';
+  document.getElementById('nav-contact').href = '#contato';
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
